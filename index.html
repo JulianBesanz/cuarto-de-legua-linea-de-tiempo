@@ -335,11 +335,17 @@ deck.addEventListener("wheel", e => {
   setTimeout(() => lock = false, 750);
 }, { passive: false });
 
-window.addEventListener("resize", () => deck.scrollTo({ left: current * deck.clientWidth, behavior: "instant" }));
+window.addEventListener("resize", () => jump(current));
 
 const start = parseInt(location.hash.slice(1)) || 0;
-setActive(start);
-if (start) requestAnimationFrame(() => deck.scrollTo({ left: start * deck.clientWidth, behavior: "instant" }));
+function jump(i){
+  deck.style.scrollBehavior = "auto";
+  deck.scrollLeft = i * deck.clientWidth;
+  deck.style.scrollBehavior = "";
+  setActive(i);
+}
+jump(start);
+window.addEventListener("load", () => jump(current));
 </script>
 </body>
 </html>

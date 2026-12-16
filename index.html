@@ -92,6 +92,7 @@ h1 em{font-style:italic;font-weight:400;color:var(--sand)}
 .closing h2{max-width:20ch}
 .closing ul{list-style:none;padding:0;margin-top:22px;display:grid;gap:10px;max-width:640px}
 .closing li a{display:flex;justify-content:space-between;gap:12px;padding:14px 18px;border:1px solid var(--line);border-radius:12px;text-decoration:none;font-size:14px;transition:.2s}
+.closing li a svg{width:16px;height:16px;flex:none}
 .closing li a:hover{background:rgba(255,255,255,.08)}
 .closing small{display:block;margin-top:24px;color:rgba(255,255,255,.55);max-width:640px;font-size:12.5px}
 
@@ -117,7 +118,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--sand);outline-offse
 
 /* ---------- Mobile ---------- */
 @media (max-width:820px){
-  .slide{grid-template-columns:1fr;grid-template-rows:42svh 1fr}
+  .slide{grid-template-columns:1fr;grid-template-rows:38svh 1fr}
   .media::after{background:linear-gradient(180deg,transparent 55%,var(--ink) 100%)}
   .body{justify-content:flex-start;padding:22px 22px 120px}
   .num{top:auto;bottom:auto;right:14px;margin-top:-10px;font-size:84px}

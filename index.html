@@ -78,10 +78,13 @@ h2{font:600 clamp(30px,3.8vw,54px)/1.08 var(--serif);letter-spacing:-.015em;marg
 .cover .inner,.closing .inner{position:relative;z-index:2;max-width:860px}
 .eyebrow{display:inline-flex;align-items:center;gap:10px;letter-spacing:.2em;text-transform:uppercase;font-size:12px;font-weight:700;color:var(--sand)}
 .eyebrow::before{content:"";width:28px;height:1px;background:currentColor}
-h1{font:800 clamp(52px,10vw,136px)/.92 var(--serif);letter-spacing:-.025em;margin:22px 0 26px}
+h1{font:800 clamp(46px,min(10vw,15vh),136px)/.92 var(--serif);letter-spacing:-.025em;margin:clamp(10px,2.5vh,22px) 0 clamp(14px,3vh,26px)}
 h1 em{font-style:italic;font-weight:400;color:var(--sand)}
+.start svg{width:16px;height:16px}
+.cover .ph span,.cover .ph code,.cover .ph svg{display:none}
+.cover .inner{padding:40px 0 90px}
 .cover p{max-width:600px;color:#d9e1dc;font-size:clamp(16px,1.5vw,20px)}
-.start{margin-top:36px;display:inline-flex;align-items:center;gap:12px;font:700 14px var(--sans);color:var(--ink);background:var(--sand);border:0;
+.start{margin-top:clamp(18px,4vh,36px);display:inline-flex;align-items:center;gap:12px;font:700 14px var(--sans);color:var(--ink);background:var(--sand);border:0;
   padding:14px 22px;border-radius:999px;cursor:pointer;transition:.2s}
 .start:hover{background:#fff;transform:translateX(4px)}
 .hint{margin-top:18px;font-size:12px;color:rgba(255,255,255,.55)}

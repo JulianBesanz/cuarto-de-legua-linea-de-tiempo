@@ -281,14 +281,15 @@ yearsEl.innerHTML = labels.map((l, i) => `<button data-go="${i}">${esc(l)}</butt
 const yearBtns = [...yearsEl.children];
 const prev = document.getElementById("prev"), next = document.getElementById("next");
 const counter = document.getElementById("counter"), progress = document.getElementById("progress");
-let current = 0;
+let current = 0, target = null;
 
 function go(i){
   i = Math.max(0, Math.min(N - 1, i));
+  target = i; setActive(i);
   deck.scrollTo({ left: i * deck.clientWidth });
+  clearTimeout(go.t); go.t = setTimeout(() => target = null, 900);
 }
 function setActive(i){
-  if (i === current && slides[i].classList.contains("active")) return;
   current = i;
   slides.forEach((s, k) => s.classList.toggle("active", k === i));
   yearBtns.forEach((b, k) => b.setAttribute("aria-current", k === i));
@@ -300,6 +301,7 @@ function setActive(i){
 }
 
 deck.addEventListener("scroll", () => {
+  if (target !== null) return;
   const i = Math.round(deck.scrollLeft / deck.clientWidth);
   if (i !== current) setActive(i);
 }, { passive: true });

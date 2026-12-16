@@ -5,18 +5,18 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Línea del tiempo | Cuarto de Legua, Cali</title>
 <meta name="description" content="Una línea del tiempo para explorar la transformación del barrio Cuarto de Legua en Cali: de su paisaje natural a su consolidación urbana y los retos asociados a la actividad sísmica.">
-<meta property="og:title" content="Cuarto de Legua · Línea del tiempo">
+<meta property="og:title" content="Cuarto de Legua: presentación">
 <meta property="og:description" content="De su paisaje natural a su consolidación urbana y los retos asociados a la actividad sísmica.">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#1f2e30">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,800;1,9..144,400&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{
-  --ink:#1f2e30; --ink-2:#2c4245; --green:#7d9a86; --cream:#f5f1e6; --paper:#fffdf8;
-  --rust:#c2734f; --sand:#e3b9a2; --muted:#5f6c6e; --line:rgba(255,255,255,.14);
-  --serif:"Fraunces",Georgia,serif; --sans:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --ink:#17271d; --ink-2:#22382a; --green:#9bb38c; --cream:#f5f1e6; --paper:#fffdf8;
+  --rust:#e05a4f; --sand:#b9cdb0; --muted:#5f6c6e; --line:rgba(255,255,255,.14);
+  --serif:"Barlow Condensed","Arial Narrow",sans-serif; --sans:"Barlow",system-ui,sans-serif;
   --accent:var(--green);
 }
 *{box-sizing:border-box;margin:0}
@@ -53,12 +53,12 @@ a{color:inherit}
 .body{position:relative;display:flex;flex-direction:column;justify-content:center;padding:clamp(28px,5vw,72px);padding-bottom:110px;overflow-y:auto}
 .num{position:absolute;right:clamp(20px,4vw,56px);top:clamp(16px,4vh,40px);font:800 clamp(80px,13vw,180px)/1 var(--serif);
   color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.12);pointer-events:none}
-.date{display:inline-flex;align-items:center;gap:10px;font-size:12px;font-weight:700;letter-spacing:.18em;color:var(--accent);text-transform:uppercase}
-.date::before{content:"";width:28px;height:2px;background:currentColor}
+.date{display:block;font:600 clamp(20px,2vw,28px)/1 var(--serif);color:var(--accent)}
+
 h2{font:600 clamp(30px,3.8vw,54px)/1.08 var(--serif);letter-spacing:-.015em;margin:18px 0 22px;max-width:16ch}
 .body p{color:#cfd9d4;max-width:52ch;font-size:clamp(15px,1.15vw,17.5px)}
 .note{margin-top:22px;padding:16px 18px;border-left:3px solid var(--accent);background:rgba(255,255,255,.05);border-radius:0 12px 12px 0;max-width:52ch;font-size:15px;color:#dfe6e2}
-.note strong{font:italic 600 16px var(--serif);color:#fff}
+.note strong{font:600 15px var(--sans);color:#fff}
 .links{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
 .link{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;text-decoration:none;padding:9px 15px;border:1px solid var(--line);border-radius:999px;transition:.2s}
 .link:hover{background:#fff;color:var(--ink);border-color:#fff}
@@ -84,7 +84,7 @@ h1 em{font-style:italic;font-weight:400;color:var(--sand)}
 .cover .ph span,.cover .ph code,.cover .ph svg{display:none}
 .cover .inner{padding:40px 0 90px}
 .cover p{max-width:600px;color:#d9e1dc;font-size:clamp(16px,1.5vw,20px)}
-.start{margin-top:clamp(18px,4vh,36px);display:inline-flex;align-items:center;gap:12px;font:700 14px var(--sans);color:var(--ink);background:var(--sand);border:0;
+.start{border-radius:4px!important;margin-top:clamp(18px,4vh,36px);display:inline-flex;align-items:center;gap:12px;font:700 14px var(--sans);color:var(--ink);background:var(--sand);border:0;
   padding:14px 22px;border-radius:999px;cursor:pointer;transition:.2s}
 .start:hover{background:#fff;transform:translateX(4px)}
 .hint{margin-top:18px;font-size:12px;color:rgba(255,255,255,.55)}
@@ -106,7 +106,7 @@ h1 em{font-style:italic;font-weight:400;color:var(--sand)}
 .years{flex:1;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
 .years::-webkit-scrollbar{display:none}
 .years button{flex:0 0 auto;font:600 11.5px var(--sans);letter-spacing:.06em;color:rgba(255,255,255,.6);background:transparent;border:1px solid transparent;
-  padding:7px 12px;border-radius:999px;cursor:pointer;transition:.2s;white-space:nowrap}
+  padding:7px 12px;border-radius:4px;cursor:pointer;transition:.2s;white-space:nowrap}
 .years button:hover{color:#fff}
 .years button[aria-current="true"]{color:var(--ink);background:#fff}
 .arrows{display:flex;gap:8px}
@@ -229,7 +229,7 @@ function linkList(links){
   const real = (links||[]).filter(l => l.url && l.url !== "#");
   const items = (links||[]).map(l => l.url && l.url !== "#"
     ? `<a class="link" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)} ${ICON_LINK}</a>`
-    : `<span class="link" style="opacity:.45" title="Enlace pendiente">${esc(l.label)} · pendiente</span>`).join("");
+    : `<span class="link" style="opacity:.45" title="Enlace pendiente">${esc(l.label)}: enlace pendiente</span>`).join("");
   return items ? `<div class="links reveal">${items}</div>` : "";
 }
 
@@ -238,10 +238,10 @@ let html = `
 <section class="slide cover" aria-label="Portada">
   ${media(COVER.image, COVER.credit, "Barrio Cuarto de Legua, Cali")}
   <div class="inner">
-    <div class="eyebrow reveal">Historia urbana · Cali, Colombia</div>
-    <h1 class="reveal">Cuarto <em>de</em><br>Legua</h1>
+    <h1 class="reveal">Cuarto de<br>Legua</h1>
     <p class="reveal">Una línea del tiempo para explorar la transformación del sector: de su paisaje natural a su consolidación urbana y los retos asociados a la actividad sísmica.</p>
-    <button class="start reveal" data-go="1">Comenzar recorrido ${ICON_LINK.replace('M7 17L17 7M9 7h8v8','M5 12h14M13 6l6 6-6 6')}</button>
+    <button class="start reveal" data-go="1">Comenzar recorrido</button>
+    <a class="start reveal" href="./" style="text-decoration:none;margin-left:8px;background:transparent;color:#fff;border:1px solid rgba(255,255,255,.3)">Ver línea de tiempo</a>
     <div class="hint reveal"><span class="pc">Usa <kbd>←</kbd> <kbd>→</kbd>, la rueda del ratón o los botones de abajo.</span><span class="mob">Desliza hacia los lados para avanzar.</span></div>
   </div>
 </section>`;
@@ -264,11 +264,11 @@ EVENTS.forEach((e, i) => {
 html += `
 <section class="slide closing" aria-label="Fuentes">
   <div class="inner">
-    <div class="eyebrow reveal">Para seguir explorando</div>
     <h2 class="reveal">Fuentes y referencias</h2>
     <ul class="reveal">${SOURCES.map(s => `<li><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.label)} ${ICON_LINK}</a></li>`).join("")}</ul>
     <small class="reveal">Material de apoyo académico. Verifica los datos históricos y cualquier información sobre el evento sísmico con fuentes oficiales antes de incorporarlos como afirmaciones definitivas.</small>
     <button class="start reveal" data-go="0" style="background:transparent;color:#fff;border:1px solid rgba(255,255,255,.3)">Volver al inicio</button>
+    <a class="start reveal" href="./" style="text-decoration:none;margin-left:8px">Ver línea de tiempo</a>
   </div>
 </section>`;
 deck.innerHTML = html;

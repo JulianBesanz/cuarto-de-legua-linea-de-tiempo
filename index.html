@@ -6,8 +6,8 @@
 <title>Línea del tiempo | Cuarto de Legua, Cali</title>
 <meta name="description" content="Línea del tiempo interactiva del barrio Cuarto de Legua en Cali: haciendas de 1848, el puente sobre el río Cañaveralejo de 1937, la urbanización y los retos sísmicos.">
 <meta property="og:title" content="Cuarto de Legua: línea del tiempo">
-<meta property="og:description" content="De las haciendas de 1848 al barrio de hoy, contado en mojones.">
-<meta property="og:image" content="img/puente-1937.jpg">
+<meta property="og:description" content="De las haciendas de 1848 al barrio de hoy.">
+<meta property="og:image" content="img/03-puente-1937.jpg">
 <meta name="theme-color" content="#e7ebe3">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -17,7 +17,7 @@
    Papel #e7ebe3 · Tinta #17271d · Caña #2e5b37 · Hoja #9bb38c · Río #2b6c7d · Sismo #c0322b */
 :root{
   --papel:#e7ebe3; --lamina:#f4f6f1; --tinta:#17271d; --gris:#56645a; --trazo:#c3cbbd;
-  --cana:#2e5b37; --hoja:#9bb38c; --rio:#2b6c7d; --sismo:#c0322b;
+  --cana:#2e5b37; --gato:#c4572e; --gato-osc:#5c2410; --guayacan:#7b4fa6; --orquidea:#d0609a; --hoja:#9bb38c; --rio:#2b6c7d; --sismo:#c0322b;
   --cond:"Barlow Condensed","Arial Narrow",sans-serif; --text:"Barlow",system-ui,sans-serif;
   --axis:54%; --node:clamp(38px,3.8vw,54px); --stem:clamp(34px,5vh,50px);
 }
@@ -38,7 +38,7 @@ header{position:fixed;top:0;left:0;right:0;z-index:5;display:flex;justify-conten
 h1{font:800 clamp(40px,5.4vw,78px)/.86 var(--cond);letter-spacing:-.01em;color:var(--cana)}
 .lede{margin-top:8px;max-width:46ch;color:var(--gris);font-size:14.5px}
 .tools{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
-.btn{display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border-radius:4px;border:1.5px solid var(--tinta);background:transparent;
+.btn{display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border-radius:4px;border:1.5px solid var(--tinta);background:var(--papel);
   font:600 15px/1 var(--cond);letter-spacing:.02em;cursor:pointer;text-decoration:none;transition:background .2s,color .2s}
 .btn:hover{background:var(--tinta);color:var(--papel)}
 .btn[aria-pressed="true"]{background:var(--cana);border-color:var(--cana);color:#fff}
@@ -60,45 +60,46 @@ h1{font:800 clamp(40px,5.4vw,78px)/.86 var(--cond);letter-spacing:-.01em;color:v
 .road i.r{right:-20px;border-left:22px solid var(--sismo);border-right:0}
 
 .col{position:relative}
-/* mojón: the stone distance marker, filled with halftone like the printed reference */
-.node{position:absolute;left:50%;top:var(--axis);width:var(--node);height:calc(var(--node)*1.12);transform:translate(-50%,-56%) translateY(-14px);opacity:0;
-  border:0;padding:0;cursor:pointer;z-index:3;border-radius:50% 50% 5px 5px / 44% 44% 5px 5px;
-  background:radial-gradient(circle,var(--c) 1.5px,transparent 2px) 0 0/5px 5px,color-mix(in srgb,var(--c) 22%,var(--lamina));
-  box-shadow:inset 0 0 0 2px var(--c),0 0 0 5px var(--papel);
-  transition:transform .45s cubic-bezier(.3,1.4,.5,1) calc(1.2s + var(--i)*.09s),opacity .3s calc(1.2s + var(--i)*.09s),background-size .3s}
-.ready .node{transform:translate(-50%,-56%);opacity:1}
-.node b{position:absolute;left:50%;top:56%;transform:translate(-50%,-50%);min-width:20px;padding:1px 4px;border-radius:2px;background:var(--lamina);font:800 13px/1.2 var(--cond);color:var(--tinta)}
-.node:hover,.col.on .node{background-size:4px 4px,auto;background-image:radial-gradient(circle,var(--c) 1.7px,transparent 2px),none;background-color:color-mix(in srgb,var(--c) 45%,var(--lamina))}
-.col.on .node b,.node:hover b{background:var(--tinta);color:#fff}
+/* el Gato del Río: each stop on the road is a cat, after Tejada's sculpture */
+.node{position:absolute;left:50%;top:var(--axis);width:calc(var(--node)*1.05);height:calc(var(--node)*1.25);transform:translate(-50%,-70%) translateY(-14px);opacity:0;
+  border:0;padding:0;background:none;cursor:pointer;z-index:3;
+  transition:transform .45s cubic-bezier(.3,1.4,.5,1) calc(1.2s + var(--i)*.09s),opacity .3s calc(1.2s + var(--i)*.09s)}
+.ready .node{transform:translate(-50%,-70%);opacity:1}
+.node svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 3px 0 var(--papel)) drop-shadow(0 6px 8px rgba(60,25,10,.25))}
+.node .tail{transform-origin:44px 62px;transition:transform .5s cubic-bezier(.3,1.6,.5,1)}
+.node:hover .tail,.col.on .node .tail{transform:rotate(-14deg)}
+.node .pupil{transition:transform .3s}
+.node:hover .pupil,.col.on .node .pupil{transform:translateY(-1.2px)}
+.node b{position:absolute;left:50%;bottom:-2px;transform:translateX(-50%);min-width:20px;padding:1px 5px;border-radius:3px;background:var(--c);
+  font:800 12px/1.25 var(--cond);color:#fff;box-shadow:0 0 0 2px var(--papel)}
+.col.on .node{transform:translate(-50%,-70%) scale(1.12)!important;transition-delay:0s!important}
 
 .year{position:absolute;left:50%;top:var(--axis);transform:translateX(-50%);white-space:nowrap;font:600 clamp(15px,1.3vw,19px)/1 var(--cond);color:var(--gris);
   opacity:0;transition:opacity .4s calc(1.4s + var(--i)*.09s),color .2s}
 .ready .year{opacity:1}
 .col.on .year{color:var(--c)}
-.up .year{margin-top:calc(var(--node)*.52 + 4px)}
-.down .year{margin-top:calc(var(--node)*-.66 - 22px)}
+.up .year{margin-top:calc(var(--node)*.42 + 6px)}
+.down .year{margin-top:calc(var(--node)*-.95 - 24px)}
 
 .stem{position:absolute;left:50%;width:2px;margin-left:-1px;background:var(--c);height:var(--stem);transform:scaleY(0);
   transition:transform .35s ease calc(1.5s + var(--i)*.09s)}
-.up .stem{bottom:calc(100% - var(--axis) + var(--node)*.62);transform-origin:bottom}
-.down .stem{top:calc(var(--axis) + var(--node)*.5);transform-origin:top}
+.up .stem{bottom:calc(100% - var(--axis) + var(--node)*.9);transform-origin:bottom}
+.down .stem{top:calc(var(--axis) + var(--node)*.42);transform-origin:top}
 .ready .stem{transform:scaleY(1)}
 
 /* hanging plates */
 .card{position:absolute;left:50%;width:min(248px,calc(200% - 16px));translate:-50% 0;text-align:left;padding:0;cursor:pointer;
   background:var(--lamina);border:1px solid var(--trazo);border-top:4px solid var(--c);border-radius:2px 2px 6px 6px;overflow:hidden;
   opacity:0;transition:opacity .4s calc(1.6s + var(--i)*.09s),border-color .2s,background .2s}
-.up .card{bottom:calc(100% - var(--axis) + var(--node)*.62 + var(--stem))}
-.down .card{top:calc(var(--axis) + var(--node)*.5 + var(--stem))}
+.up .card{bottom:calc(100% - var(--axis) + var(--node)*.9 + var(--stem))}
+.down .card{top:calc(var(--axis) + var(--node)*.42 + var(--stem))}
 .ready .card{opacity:1}
 .card:hover,.col.on .card{background:#fff;border-color:var(--c);z-index:4}
 
 /* duotone + halftone thumbnails, full colour on hover */
 .thumb{position:relative;height:clamp(0px,calc(54vh - 320px),140px);overflow:hidden;background:color-mix(in srgb,var(--c) 55%,#fff)}
-.thumb img{display:block;width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.05) brightness(1.3);mix-blend-mode:multiply;transition:filter .5s,mix-blend-mode .5s}
-.thumb::after{content:"";position:absolute;inset:0;background:radial-gradient(circle,transparent 1px,rgba(244,246,241,.28) 1.4px) 0 0/4px 4px;transition:opacity .5s;pointer-events:none}
-.card:hover .thumb img,.col.on .thumb img{filter:none;mix-blend-mode:normal}
-.card:hover .thumb::after,.col.on .thumb::after{opacity:0}
+.thumb img{display:block;width:100%;height:100%;object-fit:cover;filter:sepia(.25) saturate(.9);transition:filter .5s,transform .8s cubic-bezier(.2,.8,.2,1)}
+.card:hover .thumb img,.col.on .thumb img{filter:none;transform:scale(1.06)}
 .thumb .duo{display:grid;grid-template-columns:1fr 1fr;gap:2px;height:100%}
 .thumb .empty{position:absolute;inset:0;display:grid;place-items:center;background:radial-gradient(circle,color-mix(in srgb,var(--c) 55%,transparent) 1.2px,transparent 1.6px) 0 0/7px 7px,var(--lamina);
   font:500 13px var(--cond);color:var(--gris)}
@@ -106,7 +107,7 @@ h1{font:800 clamp(40px,5.4vw,78px)/.86 var(--cond);letter-spacing:-.01em;color:v
 .cdate{font:600 14px/1.1 var(--cond);color:var(--c);letter-spacing:.01em}
 .ctitle{font:600 clamp(17px,1.45vw,21px)/1.08 var(--cond);margin-top:3px;color:var(--tinta)}
 
-.hint{position:fixed;left:clamp(18px,3vw,44px);bottom:clamp(12px,2.2vh,22px);font-size:13px;color:var(--gris)}
+.hint{margin-top:6px;font-size:13px;color:var(--gris)}
 .hint kbd{font:600 12px var(--cond);border:1px solid var(--trazo);border-radius:3px;padding:1px 6px;background:var(--lamina)}
 
 /* ---------- Detail sheet ---------- */
@@ -122,6 +123,22 @@ h1{font:800 clamp(40px,5.4vw,78px)/.86 var(--cond);letter-spacing:-.01em;color:v
   background:radial-gradient(circle,color-mix(in srgb,var(--c) 55%,transparent) 1.4px,transparent 1.8px) 0 0/9px 9px,var(--lamina)}
 .pmedia .empty small{font:400 12px var(--text)}
 .pmedia .cap{position:absolute;left:0;bottom:0;right:0;padding:24px 14px 10px;font-size:12px;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.6))}
+.gal img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s}
+.gal img.on{opacity:1}
+.gal .cap{z-index:2}
+.gnav{position:absolute;right:12px;bottom:12px;z-index:3;display:flex;gap:6px}
+.gnav button{width:34px;height:34px;border-radius:4px;border:0;background:rgba(255,255,255,.92);cursor:pointer;font:700 16px var(--cond)}
+.gdots{position:absolute;left:50%;top:12px;transform:translateX(-50%);z-index:3;display:flex;gap:6px}
+.gdots i{width:22px;height:4px;border-radius:2px;background:rgba(255,255,255,.5)}
+.gdots i.on{background:#fff}
+.thumb .count{position:absolute;right:6px;top:6px;font:700 11px/1 var(--cond);color:#fff;background:rgba(0,0,0,.55);padding:3px 6px;border-radius:3px}
+.flora{position:fixed;left:0;right:0;bottom:0;height:min(26vh,230px);pointer-events:none;z-index:0}
+.flora svg{width:100%;height:100%;display:block}
+.branch{position:fixed;right:-10px;top:-6px;width:min(30vw,380px);pointer-events:none;z-index:1}
+.petal{position:fixed;top:-20px;width:9px;height:9px;border-radius:60% 0 60% 0;background:var(--guayacan);opacity:.75;pointer-events:none;z-index:1;animation:fall linear infinite}
+@keyframes fall{to{transform:translate(-60px,105vh) rotate(540deg)}}
+.stage{z-index:2}
+header{z-index:6}
 .compare{position:absolute;inset:0;--pos:50%;cursor:ew-resize;touch-action:none}
 .compare img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;user-select:none;-webkit-user-drag:none}
 .compare .after{clip-path:inset(0 0 0 var(--pos))}
@@ -165,11 +182,15 @@ h1{font:800 clamp(40px,5.4vw,78px)/.86 var(--cond);letter-spacing:-.01em;color:v
   .card,.up .card,.down .card{position:relative;left:0;top:auto;bottom:auto;translate:none;width:100%}
   .thumb{height:auto;aspect-ratio:16/9}
   .hint{display:none}
+  .flora{position:relative;height:150px}
+  .branch{width:46vw;position:absolute}
+  .petal{display:none}
   .panel{grid-template-columns:1fr;top:auto;bottom:0;left:0;width:100%;max-height:92svh;border-radius:3px 3px 0 0;transform:translateY(100%);overflow-y:auto}
   .panel.open{transform:none}
   .pmedia{min-height:250px}
   .pbody{overflow:visible}
 }
+@media (max-height:780px) and (min-width:901px){.hint{display:none}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -178,7 +199,8 @@ h1{font:800 clamp(40px,5.4vw,78px)/.86 var(--cond);letter-spacing:-.01em;color:v
 <header>
   <div>
     <h1>Cuarto de Legua</h1>
-    <p class="lede">La historia del barrio en el sur de Cali, desde las haciendas cañeras hasta hoy. Cada mojón del camino es un momento.</p>
+    <p class="lede">La historia del barrio en el sur de Cali, desde las haciendas cañeras hasta hoy.</p>
+    <p class="hint">Elige un gato para leer la historia completa. También puedes usar <kbd>←</kbd> <kbd>→</kbd>.</p>
   </div>
   <div class="tools">
     <button class="btn" id="play" aria-pressed="false"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4v16l13-8z"/></svg><span>Recorrido automático</span></button>
@@ -190,7 +212,8 @@ h1{font:800 clamp(40px,5.4vw,78px)/.86 var(--cond);letter-spacing:-.01em;color:v
   <div class="road" aria-hidden="true"><div class="band"></div><i class="l"></i><i class="r"></i></div>
   <div class="track" id="track" role="list"></div>
 </main>
-<p class="hint">Elige un mojón para leer la historia completa. También puedes usar <kbd>←</kbd> <kbd>→</kbd>.</p>
+<div class="flora" aria-hidden="true"><svg id="flora" viewBox="0 0 1600 230" preserveAspectRatio="xMidYMax slice"></svg></div>
+<svg class="branch" id="branch" viewBox="0 0 380 260" aria-hidden="true"></svg>
 
 <div class="scrim" id="scrim"></div>
 <article class="panel" id="panel" role="dialog" aria-modal="true" aria-labelledby="ptitle" aria-hidden="true"></article>
@@ -205,7 +228,7 @@ const EVENTS = [
     text: "El nombre proviene de la legua, una antigua medida de distancia equivalente aproximadamente a entre 4,5 y 5,5 km. Un cuarto de legua marcaba un punto de referencia en el recorrido.",
     extra: "Está vinculado históricamente a los caminos y a la referencia del sur de la ciudad.",
     note: "los nombres de los barrios guardan la memoria de cómo se medía y se recorría el territorio.",
-    image: "img/origen-nombre.jpg", caption: "Mojón de distancia en leguas (imagen de referencia)",
+    images: [{ src: "img/01-origen.jpg", cap: "Archivo Mi Cali, Paraíso Terrenal" }],
     links: [{ label: "Fuente", url: "#" }]
   },
   {
@@ -213,57 +236,57 @@ const EVENTS = [
     text: "El territorio estaba ocupado por grandes haciendas dedicadas a la caña y a la ganadería:",
     list: ["Hacienda La Selva", "Hacienda San Joaquín (familia Varona)", "Hacienda El Limonar (familia Lloreda)", "Hacienda Pampalinda"],
     note: "la estructura de las antiguas haciendas definió los grandes lotes que luego se urbanizaron.",
-    image: "img/1848-haciendas.jpg",
+    images: [{ src: "img/02-cana.jpg", cap: "Corte de caña en las haciendas del valle" }, { src: "img/02-hacienda.jpg", cap: "Casa de hacienda bajo una ceiba" }],
     links: [{ label: "Fuente", url: "#" }]
   },
   {
     year: "1937", date: "1937", title: "Inauguración del puente sobre el río Cañaveralejo",
     text: "La inauguración del puente sobre el río Cañaveralejo conectó el sector con el resto de la ciudad. Desliza la imagen para comparar el lugar en 1937 y en 2023.",
     note: "la infraestructura vial es uno de los motores que impulsan la ocupación de un territorio.",
-    compare: { before: "img/puente-1937.jpg", after: "img/puente-2023.jpg", a: "1937", b: "2023" },
-    thumbDuo: true,
+    compare: { before: "img/03-puente-1937.jpg", after: "img/03-puente-2023.jpg", a: "1937", b: "2023" },
+    caption: "Foto de 1937: Cali Antiguo, Ricardo Realpe R.",
     links: [{ label: "Fuente", url: "#" }]
   },
   {
     year: "< 1960", date: "Antes de 1960", title: "Un territorio de paisaje natural",
     text: "Antes de su consolidación como barrio, el sector formaba parte de un entorno de expansión de Cali, con presencia de vegetación, terrenos abiertos y elementos naturales asociados al valle y a las corrientes de agua de la ciudad.",
     note: "el paisaje y las condiciones del terreno son factores que influyen en la forma en que posteriormente se ocupa y transforma el suelo.",
-    image: "img/01-paisaje.jpg",
+    images: [{ src: "img/04-plaza-toros-1957.jpg", cap: "Plaza de Toros de Cañaveralejo, inaugurada en 1957 con la primera Feria de Cali" }, { src: "img/04-piscina.jpg", cap: "Archivo Nostalgias de Santiago de Cali" }],
     links: [{ label: "Fuente", url: "#" }]
   },
   {
     year: "1960–1980", date: "Décadas de 1960–1980", title: "Inicio de la urbanización",
     text: "Durante la expansión de Cali, distintos sectores periféricos comenzaron a transformarse mediante la apertura de vías, la subdivisión de terrenos y la construcción progresiva de viviendas. Cuarto de Legua se fue integrando a la mancha urbana.",
     note: "la conexión con las vías principales y la disponibilidad de transporte y servicios influyen en el crecimiento de los barrios.",
-    image: "img/02-urbanizacion.jpg",
+    images: [{ src: "img/05-aerea.jpg", cap: "Vista aérea del sur de Cali con la plaza de toros" }],
     links: [{ label: "Fuente", url: "#" }]
   },
   {
     year: "Camino Real", date: "Urbanización", title: "Primeras constructoras, como Camino Real",
     text: "Las primeras constructoras, como Camino Real, desarrollaron los proyectos de vivienda que dieron forma al barrio.",
     note: "el tipo de urbanizador define la forma de las manzanas, las viviendas y los espacios comunes.",
-    image: "img/constructoras.jpg",
+    images: [{ src: "img/06-camino-real.jpg", cap: "Archivo Página Cali Antiguo" }],
     links: [{ label: "Fuente", url: "#" }]
   },
   {
     year: "Después", date: "Décadas posteriores", title: "Consolidación del barrio",
     text: "Con el paso del tiempo, el sector adquirió una estructura barrial más definida: viviendas, comercio de proximidad, equipamientos y recorridos cotidianos fueron configurando la vida de sus habitantes.",
     note: "la consolidación de un barrio no depende solo de sus edificios; también de sus espacios públicos, movilidad, servicios y relaciones comunitarias.",
-    image: "img/03-consolidacion.jpg",
+    images: [{ src: "img/07-consolidacion.jpg", cap: "Archivo Página Cali Antiguo" }],
     links: [{ label: "Fuente", url: "#" }]
   },
   {
     year: "Ago 2026", date: "10 de agosto de 2026", title: "Evento sísmico y preocupación por las edificaciones", quake: true,
     text: "En el contexto del evento sísmico mencionado en el trabajo, la atención se centra en las posibles afectaciones a las construcciones y en la seguridad de los habitantes del sector. Es importante contrastar la fecha, magnitud y daños específicos con reportes oficiales antes de presentarlos como hechos confirmados.",
     note: "un sismo permite analizar la vulnerabilidad de las edificaciones, las condiciones del suelo, las rutas de evacuación y la preparación comunitaria.",
-    image: "img/04-sismo.jpg",
+    images: [{ src: "img/08-sismo.jpg", cap: "" }],
     links: [{ label: "Servicio Geológico Colombiano", url: "https://www.sgc.gov.co/" }]
   },
   {
     year: "Sep 2026", date: "Agosto–septiembre de 2026", title: "Evaluación y recuperación", quake: true,
     text: "Después de una emergencia sísmica, las prioridades suelen incluir la inspección técnica de las construcciones, la atención a las personas afectadas y la identificación de riesgos antes de reocupar espacios.",
     note: "la recuperación implica reparar y reforzar edificios, pero también restablecer la movilidad, los servicios y la confianza de la comunidad.",
-    image: "img/05-recuperacion.jpg",
+    images: [{ src: "img/09-recuperacion.jpg", cap: "" }],
     links: [{ label: "Fuente", url: "#" }]
   }
 ];
@@ -294,19 +317,35 @@ function missing(img, big){
   svg.innerHTML = d;
 })();
 
+const CAT = `<svg viewBox="0 0 64 74" aria-hidden="true">
+  <path class="tail" d="M44 66 C60 66 64 50 57 40 C51 31 40 35 43 44 C45 50 53 47 51 41" fill="none" stroke="#5c2410" stroke-width="7.5" stroke-linecap="round"/>
+  <path class="tail" d="M44 66 C60 66 64 50 57 40 C51 31 40 35 43 44 C45 50 53 47 51 41" fill="none" stroke="#c4572e" stroke-width="5" stroke-linecap="round"/>
+  <path d="M15 72 C12 56 16 44 22 38 L42 38 C48 44 52 56 49 72 Z" fill="#c4572e" stroke="#5c2410" stroke-width="1.6"/>
+  <path d="M27 42 C26 52 26 62 27 72" fill="none" stroke="#e08a5c" stroke-width="2" opacity=".6"/>
+  <path d="M12 30 C10 18 12 9 16 2 L24 12 L40 12 L48 2 C52 9 54 18 52 30 C50 39 42 44 32 44 C22 44 14 39 12 30 Z" fill="#c4572e" stroke="#5c2410" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M18 8 L22 13 M46 8 L42 13" stroke="#5c2410" stroke-width="1.2"/>
+  <circle cx="23" cy="23" r="6" fill="#f6d2bb" stroke="#5c2410" stroke-width="1.3"/><circle cx="41" cy="23" r="6" fill="#f6d2bb" stroke="#5c2410" stroke-width="1.3"/>
+  <circle class="pupil" cx="23" cy="23" r="2.3" fill="#2a1208"/><circle class="pupil" cx="41" cy="23" r="2.3" fill="#2a1208"/>
+  <path d="M32 18 L28.5 33 L35.5 33 Z" fill="#9c3d1c" stroke="#5c2410" stroke-width="1"/>
+  <path d="M27 37 Q32 40 37 37" fill="none" stroke="#5c2410" stroke-width="1.3" stroke-linecap="round"/>
+  <path d="M16 34 a3.2 3.2 0 1 1 3.2 3.2 a1.7 1.7 0 1 1 -1.6 -1.8 M48 34 a3.2 3.2 0 1 0 -3.2 3.2 a1.7 1.7 0 1 0 1.6 -1.8" fill="none" stroke="#5c2410" stroke-width="1"/>
+</svg>`;
 const track = document.getElementById("track");
 track.style.setProperty("--n", N);
 track.innerHTML = EVENTS.map((e, i) => {
+  const imgs = e.images || [];
   const thumb = e.compare
     ? `<div class="duo"><img src="${esc(e.compare.before)}" alt=""><img src="${esc(e.compare.after)}" alt=""></div>`
-    : `<img src="${esc(e.image)}" alt="" loading="lazy" onerror="missing(this)">`;
+    : imgs.length > 1
+      ? `<div class="duo">${imgs.slice(0,2).map(m => `<img src="${esc(m.src)}" alt="" loading="lazy" onerror="missing(this)">`).join("")}</div><span class="count">${imgs.length} fotos</span>`
+      : imgs.length ? `<img src="${esc(imgs[0].src)}" alt="" loading="lazy" onerror="missing(this)">` : `<div class="empty">Foto pendiente</div>`;
   return `<div class="col ${i % 2 ? "down" : "up"}" role="listitem" style="--i:${i};--c:${colorFor(i,e)}">
     <span class="stem"></span>
     <button class="card" data-i="${i}" aria-label="${esc(e.date)}: ${esc(e.title)}">
       <div class="thumb">${thumb}</div>
       <div class="cbody"><div class="cdate">${esc(e.date)}</div><div class="ctitle">${esc(e.title)}</div></div>
     </button>
-    <button class="node" data-i="${i}" aria-label="Abrir ${esc(e.date)}"><b>${i+1}</b></button>
+    <button class="node" data-i="${i}" aria-label="Abrir ${esc(e.date)}">${CAT}<b>${i+1}</b></button>
     <span class="year">${esc(e.year)}</span>
   </div>`;
 }).join("");
@@ -326,9 +365,14 @@ function open(i){
   i = (i + N) % N; const e = EVENTS[i];
   highlight(i);
   panel.style.setProperty("--c", colorFor(i, e));
+  const imgs = e.images || [];
   const media = e.compare
-    ? `<div class="compare" id="cmp"><img src="${esc(e.compare.before)}" alt="El lugar en ${esc(e.compare.a)}"><img class="after" src="${esc(e.compare.after)}" alt="El lugar en ${esc(e.compare.b)}"><span class="lab a">${esc(e.compare.a)}</span><span class="lab b">${esc(e.compare.b)}</span><div class="handle"></div><span class="drag">Arrastra para comparar</span></div>`
-    : `<img src="${esc(e.image)}" alt="${esc(e.title)}" onerror="missing(this,true)">${e.caption ? `<span class="cap">${esc(e.caption)}</span>` : ""}`;
+    ? `<div class="compare" id="cmp"><img src="${esc(e.compare.before)}" alt="El lugar en ${esc(e.compare.a)}"><img class="after" src="${esc(e.compare.after)}" alt="El lugar en ${esc(e.compare.b)}"><span class="lab a">${esc(e.compare.a)}</span><span class="lab b">${esc(e.compare.b)}</span><div class="handle"></div><span class="drag">Arrastra para comparar</span></div>${e.caption ? `<span class="cap">${esc(e.caption)}</span>` : ""}`
+    : imgs.length
+      ? `<div class="gal" id="gal">${imgs.map((m,k) => `<img class="${k ? "" : "on"}" src="${esc(m.src)}" alt="${esc(m.cap || e.title)}" data-cap="${esc(m.cap)}">`).join("")}
+         ${imgs[0].cap ? `<span class="cap">${esc(imgs[0].cap)}</span>` : `<span class="cap" hidden></span>`}
+         ${imgs.length > 1 ? `<div class="gdots">${imgs.map((_,k) => `<i class="${k ? "" : "on"}"></i>`).join("")}</div><div class="gnav"><button data-g="-1" aria-label="Foto anterior">‹</button><button data-g="1" aria-label="Foto siguiente">›</button></div>` : ""}</div>`
+      : `<div class="empty">Foto pendiente</div>`;
   const links = (e.links||[]).map(l => l.url && l.url !== "#"
       ? `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a>`
       : `<span>${esc(l.label)}: enlace pendiente</span>`).join("");
@@ -351,10 +395,18 @@ function open(i){
   panel.classList.add("open"); scrim.classList.add("open"); panel.setAttribute("aria-hidden","false");
   panel.querySelector(".close").focus({ preventScroll: true });
   const cmp = panel.querySelector("#cmp"); if (cmp) initCompare(cmp);
+  const gal = panel.querySelector("#gal"); gal && (gal.k = 0);
 }
 function close(){
   panel.classList.remove("open"); scrim.classList.remove("open"); panel.setAttribute("aria-hidden","true");
   highlight(-1); if (lastFocus) lastFocus.focus({ preventScroll: true });
+}
+function stepGal(d){
+  const gal = panel.querySelector("#gal"); if (!gal) return;
+  const im = [...gal.querySelectorAll("img")], dots = [...gal.querySelectorAll(".gdots i")], cap = gal.querySelector(".cap");
+  gal.k = (gal.k + d + im.length) % im.length;
+  im.forEach((x,k) => x.classList.toggle("on", k === gal.k)); dots.forEach((x,k) => x.classList.toggle("on", k === gal.k));
+  const c = im[gal.k].dataset.cap; cap.textContent = c; cap.hidden = !c;
 }
 function initCompare(el){
   let drag = false; const hint = el.querySelector(".drag");
@@ -369,6 +421,7 @@ function initCompare(el){
 
 document.addEventListener("click", ev => {
   const t = ev.target.closest("[data-i]"); if (t && track.contains(t)) { stop(); open(+t.dataset.i); return; }
+  const g = ev.target.closest("[data-g]"); if (g) { stop(); stepGal(+g.dataset.g); return; }
   const s = ev.target.closest("[data-step]"); if (s) { stop(); open(+panel.dataset.i + +s.dataset.step); return; }
   if (ev.target.closest(".close") || ev.target === scrim) { stop(); close(); }
 });
@@ -397,6 +450,46 @@ panel.addEventListener("touchstart", e => { if (!e.target.closest(".compare")) s
 panel.addEventListener("touchend", e => { if (sx === null) return; const dx = e.changedTouches[0].clientX - sx; sx = null;
   if (Math.abs(dx) > 60) { stop(); open(+panel.dataset.i + (dx < 0 ? 1 : -1)); } });
 
+
+/* ---------- Flora caleña: guayacanes, ceibas, palmeras y orquídeas ---------- */
+(function(){
+  let seed = 7; const r = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const svg = document.getElementById("flora"); let g = "";
+  g += `<path d="M0 230 L0 190 C200 170 380 196 600 182 C820 168 1000 192 1240 178 C1400 170 1520 186 1600 180 L1600 230 Z" fill="#c9d6bf"/>`;
+  const purples = ["#7b4fa6","#9466c0","#6a3e93","#b28ad6"], greens = ["#3f6b45","#4f7d52","#5f8c5c"];
+  const guayacan = (x, h, s) => { let o = `<path d="M${x} 230 C${x-3} ${230-h*.5} ${x+4} ${230-h*.7} ${x} ${230-h}" stroke="#5b4636" stroke-width="${7*s}" fill="none"/>`;
+    o += `<path d="M${x} ${230-h*.7} L${x-30*s} ${230-h*1.02} M${x} ${230-h*.75} L${x+32*s} ${230-h*1.05}" stroke="#5b4636" stroke-width="${3.5*s}"/>`;
+    for (let k = 0; k < 70; k++) { const a = r()*Math.PI*2, d = Math.sqrt(r()); o += `<circle cx="${(x + Math.cos(a)*d*62*s).toFixed(1)}" cy="${(230-h-12*s + Math.sin(a)*d*34*s).toFixed(1)}" r="${(4+r()*6)*s}" fill="${purples[k%4]}" opacity=".88"/>`; }
+    return o; };
+  const ceiba = (x, h, s) => { let o = `<path d="M${x-18*s} 230 C${x-6*s} 210 ${x-6*s} ${230-h*.6} ${x-4*s} ${230-h} L${x+4*s} ${230-h} C${x+6*s} ${230-h*.6} ${x+6*s} 210 ${x+18*s} 230 Z" fill="#7d6a58"/>`;
+    o += `<path d="M${x} ${230-h} C${x-40*s} ${230-h-6} ${x-70*s} ${230-h-4} ${x-95*s} ${230-h+6} M${x} ${230-h} C${x+40*s} ${230-h-6} ${x+70*s} ${230-h-4} ${x+95*s} ${230-h+6}" stroke="#7d6a58" stroke-width="${4*s}" fill="none"/>`;
+    for (let k = 0; k < 9; k++) o += `<ellipse cx="${x - 100*s + k*25*s}" cy="${230-h-16*s - Math.sin(k/8*Math.PI)*16*s}" rx="${40*s}" ry="${15*s}" fill="${greens[k%3]}"/>`;
+    return o; };
+  const palma = (x, h, s, lean) => { const tx = x + lean, ty = 230 - h; let o = `<path d="M${x} 230 Q${x + lean*.2} ${230-h*.5} ${tx} ${ty}" stroke="#8a7458" stroke-width="${6*s}" fill="none" stroke-linecap="round"/>`;
+    for (let k = 0; k < 8; k++) { const a = -Math.PI + k/7*Math.PI*1.0 - .05, L = (48 + r()*16)*s, ex = tx + Math.cos(a)*L, ey = ty + Math.sin(a)*L*.55 + 22*s;
+      o += `<path d="M${tx} ${ty} Q${(tx+ex)/2} ${ty - 18*s} ${ex.toFixed(1)} ${ey.toFixed(1)}" stroke="${greens[k%3]}" stroke-width="${5*s}" fill="none" stroke-linecap="round"/>`; }
+    return o; };
+  const orquidea = (x, y, s, col) => { let o = `<path d="M${x} 230 Q${x+4} ${y+20} ${x} ${y}" stroke="#4f7d52" stroke-width="2" fill="none"/>`;
+    for (let k = 0; k < 5; k++) { const a = k/5*Math.PI*2 - Math.PI/2; o += `<ellipse cx="${(x+Math.cos(a)*9*s).toFixed(1)}" cy="${(y+Math.sin(a)*9*s).toFixed(1)}" rx="${8*s}" ry="${4.5*s}" transform="rotate(${a*180/Math.PI} ${(x+Math.cos(a)*9*s).toFixed(1)} ${(y+Math.sin(a)*9*s).toFixed(1)})" fill="${col}"/>`; }
+    return o + `<circle cx="${x}" cy="${y+2*s}" r="${5*s}" fill="#f3d36b"/><path d="M${x-5*s} ${y+4*s} Q${x} ${y+14*s} ${x+5*s} ${y+4*s}" fill="#8b2f63"/>`; };
+  g += ceiba(250, 120, 1) + palma(90, 170, 1, -26) + guayacan(470, 110, .9) + palma(640, 150, .85, 18) + ceiba(860, 100, .8)
+     + guayacan(1060, 130, 1) + palma(1230, 180, 1, -20) + guayacan(1390, 95, .8) + palma(1530, 140, .8, 22);
+  [[150,196,1,"#d0609a"],[175,206,.8,"#e9a3c7"],[720,200,.9,"#d0609a"],[1160,198,1,"#b3478a"],[1185,208,.75,"#e9a3c7"],[1460,202,.9,"#d0609a"]].forEach(o => g += orquidea(...o));
+  svg.innerHTML = g;
+
+  const br = document.getElementById("branch"); let b = `<path d="M380 10 C300 30 250 60 200 110 C170 140 130 160 80 170" stroke="#5b4636" stroke-width="7" fill="none" stroke-linecap="round"/>
+    <path d="M250 62 C240 100 250 130 230 170 M180 128 C190 160 170 190 160 220" stroke="#5b4636" stroke-width="4" fill="none" stroke-linecap="round"/>`;
+  [[90,168,40],[160,150,46],[230,110,44],[300,50,40],[235,168,30],[165,214,30],[350,28,30]].forEach(([cx,cy,R]) => {
+    for (let k = 0; k < 26; k++) { const a = r()*Math.PI*2, d = Math.sqrt(r())*R; b += `<circle cx="${(cx+Math.cos(a)*d).toFixed(1)}" cy="${(cy+Math.sin(a)*d*.8).toFixed(1)}" r="${(3.5+r()*4.5).toFixed(1)}" fill="${purples[k%4]}" opacity=".9"/>`; }
+  });
+  br.innerHTML = b;
+
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) for (let k = 0; k < 9; k++) {
+    const p = document.createElement("i"); p.className = "petal";
+    p.style.left = (55 + r()*45) + "vw"; p.style.animationDuration = (14 + r()*12) + "s"; p.style.animationDelay = (-r()*20) + "s";
+    p.style.background = purples[k%4]; document.body.appendChild(p);
+  }
+})();
 requestAnimationFrame(() => requestAnimationFrame(() => document.body.classList.add("ready")));
 </script>
 </body>

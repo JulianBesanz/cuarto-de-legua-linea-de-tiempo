@@ -7,7 +7,7 @@ window.EVENTS = [
     text: "El nombre proviene de la legua, una antigua medida de distancia equivalente aproximadamente a entre 4,5 y 5,5 km. Un cuarto de legua marcaba un punto de referencia en el recorrido.",
     extra: "Está vinculado históricamente a los caminos y a la referencia del sur de la ciudad.",
     note: "los nombres de los barrios guardan la memoria de cómo se medía y se recorría el territorio.",
-    images: [{ src: "img/01-origen.jpg", cap: "Archivo Mi Cali, Paraíso Terrenal" }],
+    images: [{ src: "img/01-origen-a.jpg", cap: "El naciente barrio Granada hacia 1932, con el Club Colombia al fondo. Archivo Mi Cali, Paraíso Terrenal" }, { src: "img/01-origen-b.jpg", cap: "El Peñón hacia 1925, con el colegio de las Madres de la Providencia. Archivo Mi Cali, Paraíso Terrenal" }, { src: "img/01-origen.jpg", cap: "Página original de Mi Cali, Paraíso Terrenal" }],
     links: [{ label: "Fuente", url: "#" }]
   },
   {
@@ -58,14 +58,14 @@ window.EVENTS = [
     year: "Ago 2026", date: "10 de agosto de 2026", title: "Evento sísmico y preocupación por las edificaciones", quake: true,
     text: "En el contexto del evento sísmico mencionado en el trabajo, la atención se centra en las posibles afectaciones a las construcciones y en la seguridad de los habitantes del sector. Es importante contrastar la fecha, magnitud y daños específicos con reportes oficiales antes de presentarlos como hechos confirmados.",
     note: "un sismo permite analizar la vulnerabilidad de las edificaciones, las condiciones del suelo, las rutas de evacuación y la preparación comunitaria.",
-    images: [{ src: "img/08-sismo.jpg", cap: "" }],
+    images: [{ src: "img/08-sismo-a.jpg", cap: "Edificio antes del sismo" }, { src: "img/08-sismo-b.jpg", cap: "El mismo edificio después del sismo" }],
     links: [{ label: "Servicio Geológico Colombiano", url: "https://www.sgc.gov.co/" }]
   },
   {
     year: "Sep 2026", date: "Agosto–septiembre de 2026", title: "Evaluación y recuperación", quake: true,
     text: "Después de una emergencia sísmica, las prioridades suelen incluir la inspección técnica de las construcciones, la atención a las personas afectadas y la identificación de riesgos antes de reocupar espacios.",
     note: "la recuperación implica reparar y reforzar edificios, pero también restablecer la movilidad, los servicios y la confianza de la comunidad.",
-    images: [{ src: "img/09-recuperacion.jpg", cap: "" }],
+    images: [{ src: "img/09-recuperacion-a.jpg", cap: "Daños en la fachada de ladrillo" }, { src: "img/09-recuperacion-b.jpg", cap: "Vista general del edificio" }],
     links: [{ label: "Fuente", url: "#" }]
   }
 ];
